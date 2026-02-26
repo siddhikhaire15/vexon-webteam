@@ -1,0 +1,51 @@
+import Link from 'next/link'
+import AccountMenuLinks from '../AccountMenuLinks'
+import AuthHomeLink from '../AuthHomeLink'
+
+export default function Header3({ scroll, isMobileMenu, handleMobileMenu, isSearch, handleSearch }: any) {
+	return (
+		<>
+			<header>
+				<div className={`header-area header-area3 d-none d-lg-block ${scroll ? 'sticky' : ''}`} id="header">
+					<div className="container">
+						<div className="row">
+							<div className="col-12">
+								<div className="header-elements">
+									<div className="site-logo">
+										<AuthHomeLink>
+											<img src="/assets/img/logo/header-logo3.png" alt="vexon" />
+										</AuthHomeLink>
+									</div>
+									<div className="main-menu-ex main-menu-ex1">
+										<ul>
+											<li>
+												<AuthHomeLink />
+											</li>
+											<li><Link href="/blog" className="main1">Blog</Link></li>
+											<li><Link href="/categories" className="main1">Categories</Link></li>
+											<li>
+												<Link href="/author" className="main1">Authors</Link>
+											</li>
+											<li className="dropdown-menu-parrent">
+												<Link href="/#" className="main1">Account <i className="fa-solid fa-angle-down" /></Link>
+												<ul>
+													<AccountMenuLinks />
+												</ul>
+											</li>
+										</ul>
+									</div>
+									<div className="header1-buttons">
+										<div className="vl-search-top">
+											<button className="search-open-btn"><i className="fa-regular fa-magnifying-glass" onClick={handleSearch} /></button>
+										</div>
+										<Link className="theme-btn3" href="/author">Explore Author </Link>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</header>
+		</>
+	)
+}
